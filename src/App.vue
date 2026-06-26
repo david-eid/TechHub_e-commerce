@@ -117,6 +117,7 @@ const handleInteraction = (isHover) => {
 };
 
 onMounted(() => {
+  productsStore.fetchProducts();
   window.addEventListener('mousemove', handleMouseMove);
   
   // Global event delegation for cursor scaling

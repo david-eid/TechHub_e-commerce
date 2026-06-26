@@ -12,7 +12,7 @@ const cartItems = computed(() => {
     return cartStore.items.map(item => {
         const product = productsStore.sampleProducts.find(p => p.id === item.id);
         return { ...product, quantity: item.quantity };
-    });
+    }).filter(item => item.id);
 });
 </script>
 

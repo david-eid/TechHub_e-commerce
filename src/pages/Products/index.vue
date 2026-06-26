@@ -22,6 +22,7 @@ watch([() => productsStore.filters, () => productsStore.searchQueries], () => {
 // Sync category/brand from URL query if present (e.g. from Home page Finder / Trusted Brands)
 onMounted(() => {
     document.title = 'System Catalog | TechHub - High-End Hardware Provisions';
+    productsStore.fetchProducts();
     if (route.query.category) {
         productsStore.filters.category = route.query.category;
     }
@@ -105,8 +106,8 @@ watch(() => route.query.brand, (newBrand) => {
                 </div>
 
                 <!-- Results -->
-                <div v-if="productsStore.filteredProducts.length > 0">
-                    <div v-if="isLoading" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+                <div v-if="productsStore.filteredProducts.length > 0 || productsStore.loading">
+                    <div v-if="isLoading || productsStore.loading" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
                         <div v-for="n in 6" :key="n" class="h-[450px] bg-[var(--bg-muted)]/40 rounded-[2rem] animate-pulse"></div>
                     </div>
                     <div v-else class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">

@@ -129,7 +129,9 @@ const updateSEO = (p) => {
 
 const product = computed(() => {
     // Ensure matching works even if types differ (string vs number)
-    return productsStore.sampleProducts.find(p => String(p.id) === String(route.params.id));
+    return productsStore.singleProduct && String(productsStore.singleProduct.id) === String(route.params.id)
+        ? productsStore.singleProduct
+        : productsStore.sampleProducts.find(p => String(p.id) === String(route.params.id));
 });
 
 const getHighlightIcon = (text) => {
@@ -246,7 +248,11 @@ const isWishlisted = computed(() => {
 
 const goBack = () => router.back();
 
-onMounted(initObserver);
+onMounted(() => {
+    productsStore.fetchProduct(route.params.id);
+    productsStore.fetchProducts();
+    initObserver();
+});
 onUnmounted(() => {
     if (observer) observer.disconnect();
     const script = document.getElementById('product-schema');
@@ -256,6 +262,7 @@ onUnmounted(() => {
 // Re-run observer logic when the route ID changes (navigating between related products)
 watch(() => route.params.id, () => {
     selectedQuantity.value = 1; // Reset quantity when product changes
+    productsStore.fetchProduct(route.params.id);
     // Ensure product is updated before re-observing
     nextTick(() => {
         initObserver();

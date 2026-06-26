@@ -13,10 +13,11 @@ const cartItems = computed(() => {
             ...product,
             quantity: item.quantity
         };
-    });
+    }).filter(item => item.id);
 });
 
 onMounted(() => {
+    productsStore.fetchProducts();
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) entry.target.classList.add('visible');
